@@ -14,6 +14,13 @@
 :root[data-theme="dark"] .hubnav a{background:#26241f;border-color:#3b3934;color:#ece9e3}
 :root[data-theme="dark"] .hubnav a.on{background:#ece9e3;border-color:#ece9e3;color:#1c1b19}
 </style>
+<style id="ref-css">
+.refbox{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.refembed{width:300px;max-width:100%;height:540px;border:1px solid var(--line,#ddd);border-radius:10px;background:#fff;flex:0 0 auto}
+.reflinks{flex:1 1 220px;min-width:0;display:grid;gap:8px;align-content:start}
+.refbtns{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.refbtns .btn{white-space:normal;text-align:left}
+</style>
 </head><body>
 <div class="wrap">
   <nav class="hubnav" aria-label="사이트 이동"><a href="https://fitnessmizfit0005-sketch.github.io/naver-blog-daily/">네이버 블로그</a><a href="https://fitnessmizfit0005-sketch.github.io/daangn/">당근 소식</a><a class="on" href="https://fitnessmizfit0005-sketch.github.io/shopping-shorts/" aria-current="page">쇼핑쇼츠</a><a href="https://fitnessmizfit0005-sketch.github.io/naver-blog-daily/sb-reels/">스뷰 릴스</a><a href="https://fitnessmizfit0005-sketch.github.io/naver-blog-daily/vitalfoodlab/">애드센스</a></nav>
@@ -24,7 +31,7 @@
   <div class="tools"><a class="btn primary" id="edit" target="_blank" rel="noopener">✎ GitHub에서 이 주 편집</a></div>
   <div class="filters" id="filters"></div>
   <main id="list"></main>
-  <p class="foot">상태·제목·메모를 바꾸려면 위의 편집 버튼 → 연필 아이콘 → 고친 뒤 <b>Commit changes</b>. 1~2분 뒤 이 페이지에 반영돼요.<br>상태 값: 대기 · 소스확보 · 대본완료 · 편집완료 · 예약완료 · 업로드완료<br>작업 순서: 쿠팡에서 제품 찾기 → 샤오홍슈에서 영상 찾기 → 일련번호로 파일명 바꿔 <b>원본 영상</b> 폴더에 저장 → ☑ 소스 찾음 → [대본 작성] → 캡컷 프로젝트 준비 → [캡컷 편집 시작]. 버튼은 명령을 복사해요. Claude 대화창에 붙여넣으세요.</p>
+  <p class="foot">상태·제목·메모를 바꾸려면 위의 편집 버튼 → 연필 아이콘 → 고친 뒤 <b>Commit changes</b>. 1~2분 뒤 이 페이지에 반영돼요.<br>상태 값: 대기 · 소스확보 · 대본완료 · 편집완료 · 예약완료 · 업로드완료<br>작업 순서: 카드 위 레퍼런스 릴스로 물건 모양 확인 → 쿠팡에서 제품 찾기 → 샤오홍슈에서 영상 찾기 (5분 안에 못 찾으면 넘기기) → 일련번호로 파일명 바꿔 <b>원본 영상</b> 폴더에 저장 → ☑ 소스 찾음 → [대본 작성] → 캡컷 프로젝트 준비 → [캡컷 편집 시작]. 버튼은 명령을 복사해요. Claude 대화창에 붙여넣으세요.</p>
   <div class="toast" id="toast" role="status" hidden></div>
 </div>
 <script>
@@ -49,6 +56,11 @@ function upl(u){if(!u||!u.instagram)return "";
   const parts=[["인스타 캡션",u.instagram],["틱톡 캡션",u.tiktok],["페북 페이지 캡션",u.facebook],["유튜브 제목",u.youtube_title],["유튜브 설명",u.youtube_desc],["유튜브 태그",u.youtube_tags]].filter(x=>x[1]);
   const names=[...new Set(parts.map(x=>x[0].split(" ")[0]))].join(" · ");
   return `<details class="up"><summary>업로드 패키지 (${names})</summary>${parts.map(x=>box(x[0],x[1])).join("")}</details>`}
+function man(n){return n>=10000?(Math.round(n/1000)/10)+"만":Number(n).toLocaleString()}
+function refBlock(it){const r=it.refs||[];if(!r.length)return "";
+  const links=r.map((x,k)=>`<a class="btn${k===0?" primary":""}" href="https://www.instagram.com/reel/${encodeURIComponent(x.code)}/" target="_blank" rel="noopener">@${esc(x.acct)} · ${man(x.views)}뷰 · 댓글 ${Number(x.comments).toLocaleString()}</a>`).join("");
+  return `<div class="refbox"><iframe class="refembed" src="https://www.instagram.com/reel/${encodeURIComponent(r[0].code)}/embed/" loading="lazy" title="${esc(it.name)} 레퍼런스 릴스" allowtransparency="true" scrolling="no"></iframe>
+    <div class="reflinks"><b>레퍼런스 릴스</b> — 이 영상 속 물건을 찾으면 돼요<div class="refbtns">${links}</div>${it.target_item?`<p class="hint">찾을 물건: ${esc(it.target_item)}</p>`:""}</div></div>`}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}
 function render(){
   const items=data.items, nx=nextSlot(items);
@@ -68,6 +80,7 @@ function render(){
           <span class="st" data-s="${esc(it.status)}">${it.i===nx?"다음 업로드 · ":""}${esc(it.status)}</span></div>
         <p class="ttl">${esc(it.title)}</p>
         ${(it.status==="업로드완료"||it.status==="예약완료")?`</summary><div class="fbody">`:""}
+        ${refBlock(it)}
         <dl>
           <dt>일련번호</dt><dd><b class="sid">${esc(it.id)}</b><button class="copy" type="button" data-c="${esc(it.id)}">복사</button><span class="hint">파일명: ${esc(it.id)}.mp4 (인스타·유튜브·틱톡 공통)</span></dd>
           <dt>첫 줄 캡션</dt><dd>${esc(it.hook)}<button class="copy" type="button" data-c="${esc(it.hook)}">복사</button></dd>
