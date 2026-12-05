@@ -58,7 +58,7 @@ function upl(u){if(!u||!u.instagram)return "";
   return `<details class="up"><summary>업로드 패키지 (${names})</summary>${parts.map(x=>box(x[0],x[1])).join("")}</details>`}
 function man(n){return n>=10000?(Math.round(n/1000)/10)+"만":Number(n).toLocaleString()}
 function refBlock(it){const r=it.refs||[];if(!r.length)return "";
-  const links=r.map((x,k)=>`<a class="btn${k===0?" primary":""}" href="https://www.instagram.com/reel/${encodeURIComponent(x.code)}/" target="_blank" rel="noopener">@${esc(x.acct)} · ${man(x.views)}뷰 · 댓글 ${Number(x.comments).toLocaleString()}</a>`).join("");
+  const links=r.map((x,k)=>`<a class="btn${k===0?" primary":""}" href="https://www.instagram.com/reel/${encodeURIComponent(x.code)}/" target="_blank" rel="noopener">@${esc(x.acct)} · ${man(x.views)}뷰 · 댓글 ${Number(x.comments).toLocaleString()}${x.ai?" · ⚠AI 영상 의심":""}</a>`).join("");
   return `<div class="refbox"><iframe class="refembed" src="https://www.instagram.com/reel/${encodeURIComponent(r[0].code)}/embed/" loading="lazy" title="${esc(it.name)} 레퍼런스 릴스" allowtransparency="true" scrolling="no"></iframe>
     <div class="reflinks"><b>레퍼런스 릴스</b> — 이 영상 속 물건을 찾으면 돼요<div class="refbtns">${links}</div>${it.target_item?`<p class="hint">찾을 물건: ${esc(it.target_item)}</p>`:""}</div></div>`}
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2600)}

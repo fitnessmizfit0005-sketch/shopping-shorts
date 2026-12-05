@@ -13,7 +13,7 @@
       "xhs": "免打孔 挡风门帘 / 防风保暖门帘 伸缩杆 / 入户门 挡风帘",
       "title": "중문 대신 압축봉 하나로 외풍 끝",
       "hook": "중문 설치비 아까워서 이걸로 막았는데 집이 달라졌어요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 3편(압축봉 커튼·방풍비닐·현관 커튼). 11/14 이불 현관 영상과 비슷한 소재지만 재제작 OK",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 3편(압축봉 커튼·방풍비닐·현관 커튼). 11/14 이불 현관 영상과 비슷한 소재지만 재제작 OK",
       "status": "대기",
       "product_no": "099. 압축봉 방풍 커튼",
       "memo": "",
@@ -43,12 +43,6 @@
       ],
       "refs": [
         {
-          "acct": "homterior_pick",
-          "code": "DgTHnWaTjtg",
-          "views": 228060,
-          "comments": 5575
-        },
-        {
           "acct": "home._.standard",
           "code": "DgTZIRDTNuj",
           "views": 31798,
@@ -59,6 +53,13 @@
           "code": "DgW--JdToSQ",
           "views": 21548,
           "comments": 483
+        },
+        {
+          "acct": "homterior_pick",
+          "code": "DgTHnWaTjtg",
+          "views": 228060,
+          "comments": 5575,
+          "ai": true
         }
       ]
     },
@@ -73,7 +74,7 @@
       "xhs": "爆米花笔 / 泡泡笔 加热 立体 / 魔法膨胀笔",
       "title": "드라이기 대면 그림이 부풀어 올라요",
       "hook": "애들이 하루 종일 조용해진 이유, 이 펜이에요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 4계정 5편 동시 히트 — 이번 분석 1순위. 부풀어 오르는 순간이 핵심 장면",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 4계정 5편 동시 히트 — 이번 분석 1순위. 부풀어 오르는 순간이 핵심 장면",
       "status": "대기",
       "product_no": "100. 부풀어 오르는 팝콘 펜",
       "memo": "",
@@ -121,16 +122,17 @@
           "comments": 1267
         },
         {
-          "acct": "homterior_pick",
-          "code": "DgZkzAqB6qK",
-          "views": 41386,
-          "comments": 869
-        },
-        {
           "acct": "home._.standard",
           "code": "DgWiD05Tj91",
           "views": 24256,
           "comments": 774
+        },
+        {
+          "acct": "homterior_pick",
+          "code": "DgZkzAqB6qK",
+          "views": 41386,
+          "comments": 869,
+          "ai": true
         }
       ]
     },
@@ -145,7 +147,7 @@
       "xhs": "堵洞泥 / 密封胶泥 管道 堵缝 / 空调孔 封堵",
       "title": "업체 부를 뻔한 틈새, 2천원으로 막았어요",
       "hook": "벌레 들어오던 틈, 이걸로 조물조물 막았어요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 동시 히트. 오득템도 줄눈 보수제로 2,135댓글",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 동시 히트. 오득템도 줄눈 보수제로 2,135댓글",
       "status": "대기",
       "product_no": "101. 틈새 메우는 점토",
       "memo": "",
@@ -175,16 +177,17 @@
       ],
       "refs": [
         {
-          "acct": "homterior_pick",
-          "code": "Dggdor5vwnd",
-          "views": 197918,
-          "comments": 3278
-        },
-        {
           "acct": "home.it_insta",
           "code": "Dghtn5gpadF",
           "views": 116156,
           "comments": 1284
+        },
+        {
+          "acct": "homterior_pick",
+          "code": "Dggdor5vwnd",
+          "views": 197918,
+          "comments": 3278,
+          "ai": true
         }
       ]
     },
@@ -451,7 +454,7 @@
       "xhs": "夜光石 / 发光石头 鱼缸 / 夜光 鹅卵石 花盆",
       "title": "불 끄면 화분이 빛나요",
       "hook": "밤에 불 끄고 깜짝 놀랐어요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 밝을 때 → 불 끈 순간 대비가 핵심",
+      "source_tip": "⚠ 레퍼런스가 홈테리어픽(AI 생성 영상 많음)뿐이라 이 릴스 속 장면은 샤오홍슈에 없음 — 물건 모양만 참고하고 검색어로 실제 영상 찾기 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 밝을 때 → 불 끈 순간 대비가 핵심",
       "status": "대기",
       "product_no": "107. 빛나는 야광 조약돌",
       "memo": "",
@@ -484,7 +487,8 @@
           "acct": "homterior_pick",
           "code": "Dgd867KvfMV",
           "views": 74390,
-          "comments": 1322
+          "comments": 1322,
+          "ai": true
         }
       ]
     },
@@ -643,7 +647,7 @@
       "xhs": "自粘 墙板 木纹 / 墙面 改造 木纹 / 出租屋 墙面 改造",
       "title": "전셋집 벽, 붙이기만 했는데 호텔 같아요",
       "hook": "공사 없이 벽 하나 바꿨는데 집이 달라 보여요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 3편",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 3편",
       "status": "대기",
       "product_no": "111. 붙이는 우드 월패널",
       "memo": "",
@@ -673,22 +677,24 @@
       ],
       "refs": [
         {
+          "acct": "home._.standard",
+          "code": "DgdqfuzzpM9",
+          "views": 24321,
+          "comments": 427
+        },
+        {
           "acct": "homterior_pick",
           "code": "DgUR4WxhHM-",
           "views": 44067,
-          "comments": 791
+          "comments": 791,
+          "ai": true
         },
         {
           "acct": "homterior_pick",
           "code": "DgV5FTkTrlR",
           "views": 48240,
-          "comments": 491
-        },
-        {
-          "acct": "home._.standard",
-          "code": "DgdqfuzzpM9",
-          "views": 24321,
-          "comments": 427
+          "comments": 491,
+          "ai": true
         }
       ]
     },
@@ -799,7 +805,7 @@
       "xhs": "狗狗 乌龟 玩具 电动 / 自动 跳跳 乌龟 宠物 / 宠物 电动 玩具",
       "title": "세상에서 제일 바쁜 거북이",
       "hook": "우리 댕댕이 사냥 본능 제대로 터졌어요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 동시 히트",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 2계정 동시 히트",
       "status": "대기",
       "product_no": "114. 통통 튀는 거북이 장난감",
       "memo": "",
@@ -829,16 +835,17 @@
       ],
       "refs": [
         {
-          "acct": "homterior_pick",
-          "code": "DgeNZqWvWaV",
-          "views": 47856,
-          "comments": 793
-        },
-        {
           "acct": "home._.standard",
           "code": "DgeUW9ZtygQ",
           "views": 24674,
           "comments": 425
+        },
+        {
+          "acct": "homterior_pick",
+          "code": "DgeNZqWvWaV",
+          "views": 47856,
+          "comments": 793,
+          "ai": true
         }
       ]
     },
@@ -997,7 +1004,7 @@
       "xhs": "西瓜皮椒草 / 加湿 植物 室内 / 西瓜椒草 盆栽",
       "title": "가습기 씻기 귀찮을 때 이 식물",
       "hook": "가습기 대신 이 식물 들였어요",
-      "source_tip": "레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 보류 아이템 — 2계정 히트. 가습 효과는 과장 없이",
+      "source_tip": "홈테리어픽 릴스는 AI 영상일 수 있어 첫 번째 레퍼런스(실제 촬영) 기준 · 레퍼런스 릴스로 먼저 모양 확인 → 샤오홍슈 5분 안에 못 찾으면 넘기기 · 보류 아이템 — 2계정 히트. 가습 효과는 과장 없이",
       "status": "대기",
       "product_no": "118. 가습 식물 (수박 페페)",
       "memo": "",
@@ -1036,7 +1043,8 @@
           "acct": "homterior_pick",
           "code": "DgWJ01lBwON",
           "views": 23670,
-          "comments": 573
+          "comments": 573,
+          "ai": true
         }
       ]
     },
