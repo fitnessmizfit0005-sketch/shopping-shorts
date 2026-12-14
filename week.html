@@ -70,10 +70,17 @@ function render(){
   const sts=["전체","대기","소스확보","대본완료","편집완료","예약완료","업로드완료"];
   document.getElementById("filters").innerHTML=sts.map(s=>`<button type="button" aria-pressed="${s===filter}" data-f="${s}">${s}</button>`).join("");
   const days=[...new Set(items.map(i=>i.date))];
-  document.getElementById("list").innerHTML=days.map(d=>{
-    const rows=items.map((it,i)=>({...it,i})).filter(it=>it.date===d&&(filter==="전체"||it.status===filter));
-    if(!rows.length)return "";
-    return `<section class="day"><h3>${fmt(d)}<small>${rows.length}개</small></h3>${rows.map(it=>`
+  const isDone=it=>it.status==="업로드완료"||it.status==="예약완료";
+  const all=items.map((it,i)=>({...it,i})).filter(it=>filter==="전체"||it.status===filter);
+  const group=filter==="전체";  // 전체 보기에서만 완료 목록을 한 번 더 접음
+  const daySec=(d,rows)=>rows.length?`<section class="day"><h3>${fmt(d)}<small>${rows.length}개</small></h3>${rows.map(card).join("")}</section>`:"";
+  const doneRows=group?all.filter(isDone):[], restRows=group?all.filter(it=>!isDone(it)):all;
+  const doneHtml=days.map(d=>daySec(d,doneRows.filter(it=>it.date===d))).join("");
+  const restHtml=days.map(d=>daySec(d,restRows.filter(it=>it.date===d))).join("");
+  const dd=doneRows.map(it=>it.date);
+  document.getElementById("list").innerHTML=(doneRows.length?`<details class="donegroup" data-fold="__done"${openDone.has("__done")?" open":""}><summary>✔ 예약·업로드 완료 ${doneRows.length}개 <small>${fmt(dd[0])} ~ ${fmt(dd[dd.length-1])} · 눌러서 펼치기</small></summary>${doneHtml}</details>`:"")+restHtml;
+}
+function card(it){const nx=nextSlot(data.items);return `
       ${(it.status==="업로드완료"||it.status==="예약완료")?`<details class="slot done fold" data-fold="${esc(it.id)}"${openDone.has(it.id)?" open":""}><summary>`:`<article class="slot${it.i===nx?" now":""}">`}
         <div class="head"><span class="time">${esc(it.time)}</span><span class="no">#${String(it.i+1).padStart(2,"0")}</span>
           <span class="name">${esc(it.name)}</span><span class="cat">${esc(it.category)}</span>
@@ -108,9 +115,7 @@ function render(){
           ${it.status==="업로드완료"?'<span class="lbl">✔ 업로드완료</span>':`<a class="btn primary" href="${REPO}/issues/new?title=${encodeURIComponent("[상태] "+it.id+" 업로드완료")}&body=${encodeURIComponent("Create 버튼을 누르면 제작표에 자동 반영돼요.")}" target="_blank" rel="noopener">제작표에 업로드완료 반영</a>`}
         </div>`:""}
         ${it.memo?`<div class="memo">📝 ${esc(it.memo)}</div>`:""}
-      ${(it.status==="업로드완료"||it.status==="예약완료")?"</div></details>":"</article>"}`).join("")}</section>`;
-  }).join("");
-}
+      ${(it.status==="업로드완료"||it.status==="예약완료")?"</div></details>":"</article>"}`}
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;render();return}
   const a=e.target.closest(".act");if(a){

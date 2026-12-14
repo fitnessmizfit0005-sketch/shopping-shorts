@@ -83,3 +83,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 .scenes li{margin:0 0 6px;line-height:1.5}
 .scenes li b{color:var(--amber);margin-right:4px}
 .scenes + .hint{margin-left:0}
+.donegroup{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.donegroup>summary{list-style:none;cursor:pointer;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;position:relative;padding-right:22px}
+.donegroup>summary::-webkit-details-marker{display:none}
+.donegroup>summary::after{content:"▸";position:absolute;right:0;top:0;color:var(--sub);transition:transform .15s}
+.donegroup[open]>summary::after{transform:rotate(90deg)}
+.donegroup>summary small{color:var(--sub);font-weight:400;font-size:13px}
+.donegroup .day:first-of-type{margin-top:12px}
